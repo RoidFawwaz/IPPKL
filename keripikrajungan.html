@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Keripik Rajungan - Login</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #fffaf0;
+      min-height: 100vh;
+      display: flex;
+    }
+
+    .left-side {
+      flex: 1;
+      background: #fff3e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+
+    .right-side {
+      flex: 1;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .logo-container {
+      text-align: center;
+    }
+
+    .logo {
+      width: 280px;
+      height: 280px;
+      background: #ff9800;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo::before {
+      content: "🦀";
+      font-size: 120px;
+      position: absolute;
+      top: 30px;
+    }
+
+    .logo h1 {
+      font-size: 28px;
+      margin-top: 140px;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    h2 {
+      color: #e65100;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      color: #555;
+      margin-bottom: 30px;
+    }
+
+    label {
+      display: block;
+      margin: 20px 0 8px;
+      color: #444;
+      font-weight: 500;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #ff9800;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff8e1;
+    }
+
+    input:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255,152,0,0.25);
+    }
+
+    .btn-login {
+      width: 100%;
+      padding: 16px;
+      margin-top: 28px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-login:hover {
+      background: #f57c00;
+    }
+
+    .bottom-text {
+      text-align: center;
+      margin-top: 30px;
+      color: #666;
+      font-size: 15px;
+    }
+
+    .bottom-text a {
+      color: #e65100;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .bottom-text a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="left-side">
+    <div class="logo-container">
+      <div class="logo">
+        <h1>KERIPIK<br>RAJUNGAN</h1>
+      </div>
+    </div>
+  </div>
+
+  <div class="right-side">
+    <div class="login-box">
+
+      <h2>Selamat Datang!</h2>
+      <p class="subtitle">Masukkan detail akun Anda untuk melanjutkan</p>
+
+      <form action="login.php" method="POST">
+        <label for="email">Nama Pengguna / Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="contoh: admin@keripikrajungan.com" 
+          required 
+          autocomplete="email"
+          value="<?= htmlspecialchars(@$_POST['email'] ?? '') ?>"
+        />
+
+        <label for="password">Kata Sandi</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="••••••••" 
+          required 
+          autocomplete="current-password"
+        />
+
+        <button type="submit" class="btn-login">Masuk</button>
+      </form>
+
+      <div class="bottom-text">
+        Belum punya akun? <a href="daftar.php">Daftar</a><br><br>
+        <a href="lupa-password.php">Lupa Kata Sandi?</a>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
